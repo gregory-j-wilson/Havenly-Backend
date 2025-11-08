@@ -11,5 +11,6 @@ router.post('/login', validateLogin, authController.login);
 // Protected routes
 router.get('/profile', authMiddleware, authController.getProfile);
 router.put('/profile', authMiddleware, authController.updateProfile);
+router.get('/users', authMiddleware, authController.getAllUsers); // ← ADD THIS LINE
 
 module.exports = router;

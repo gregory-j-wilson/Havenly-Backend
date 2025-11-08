@@ -128,3 +128,17 @@ exports.updateProfile = async (req, res) => {
     res.status(500).json({ error: 'Failed to update profile' });
   }
 };
+
+// NEW: Get all users
+exports.getAllUsers = async (req, res) => {
+  try {
+    const result = await db.query(
+      'SELECT id, username, email, full_name, avatar_url, created_at FROM users ORDER BY full_name ASC'
+    );
+    
+    res.json(result.rows);
+  } catch (error) {
+    console.error('Get all users error:', error);
+    res.status(500).json({ error: 'Failed to get users' });
+  }
+};
